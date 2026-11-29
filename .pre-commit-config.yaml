@@ -1,0 +1,28 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: Ruff lint
+        entry: python -m ruff check --fix
+        language: unsupported
+        types: [python]
+
+      - id: ruff-format
+        name: Ruff format
+        entry: python -m ruff format
+        language: unsupported
+        types: [python]
+
+      - id: mypy
+        name: mypy
+        entry: python -m mypy app tests
+        language: unsupported
+        types: [python]
+        pass_filenames: false
+
+      # - id: pytest
+      #   name: pytest
+      #   entry: python -m pytest
+      #   language: unsupported
+      #   types: [python]
+      #   pass_filenames: false
